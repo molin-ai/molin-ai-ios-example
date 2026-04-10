@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>Molin AI</title>
+    <style>
+      /* reset everything so the chat component fills the viewport edge-to-edge */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        width: 100%;
+        overflow: hidden;
+        background: #fdfdfd;
+
+        /* use this background color for dark mode */
+        /* background: #14161a;  */
+      }
+      molin-shop-ai-chat {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+
+    <script type="module" src="https://widget.molin.ai/shop-ai.js"></script>
+    <script type="module">
+      // molin-shop-ai-chat fires "molin-shop-ai-chat:close-click" when the close button is tapped
+      // navigating to molin://close is intercepted by the native side (WKNavigationDelegate) to go back
+      document.addEventListener('molin-shop-ai-chat:close-click', () => {
+        window.location.href = 'molin://close';
+      });
+    </script>
+  </head>
+  <body>
+    <molin-shop-ai-chat show-close widget="gt010n7t"></molin-shop-ai-chat>
+  </body>
+</html>
